@@ -39,7 +39,7 @@ Tables are written as CSV to `validation_outputs/`. Options: `--no-lignite`, `--
 | `quadrature_check.csv` | CZM covariance with 24 versus 96 Gauss-Legendre nodes | Table S6.7 |
 | `scale_invariance.csv` | covariance multiplied by 5: predictions, R2, condition number | Table S4.2 |
 | `vertical_sensitivity.csv` | post hoc vertical distance term (lignite only) | Table S4.1 |
-| `sim_all.csv`, `sim_gap_to_oracle.csv`, `sim_catastrophic_pct.csv`, `sim_vs_iso.csv` | controlled simulation (224 fields in the full design) | Section 5.3, Table 7 |
+| `sim_all.csv`, `sim_gap_to_oracle.csv`, `sim_catastrophic_pct.csv`, `sim_vs_iso.csv` | controlled simulation (224 fields in the full design). `sim_vs_iso.csv`: `pct_rmse_vs_iso` (with CI) is the Table 7 body and the oracle row; `median_pct` is the Table 7 reference row; `sim_catastrophic_pct.csv` is its last row | Section 5.3, Table 7 |
 
 Not repeated here: the block-model resource figures and cut-off tables (Tables 3, 6, S5.x; main notebook,
 section 6) and the synthetic PSD counterexample (Fig. S1; main notebook, section 9).

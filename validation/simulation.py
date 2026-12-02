@@ -97,19 +97,22 @@ def run(reps=14, n_jobs=2, out_csv=None):
 
 def summarize(S, catastrophic_r2=-1.0, B=3000, seed=3):
     """Median RMSE relative to the oracle, share of catastrophic fits (R2 below catastrophic_r2),
-    and paired bootstrap of the RMSE ratio against isotropic OK pooled within domain x ratio."""
+    and paired bootstrap of the RMSE ratio against isotropic OK pooled within domain x ratio.
+    The last table (sim_vs_iso.csv) has one row per model, the oracle included: pct_rmse_vs_iso is the geometric-mean
+    RMSE ratio (Table 7 body), median_pct the median ratio (Table 7 reference row, because of catastrophic runs)."""
     O = S[S.model.str.startswith('Oracle')][['scale', 'ratio', 'n', 'nug', 'rep', 'RMSE']].rename(columns={'RMSE': 'RMSE_or'})
     M = S[~S.model.str.startswith('Oracle')].merge(O, on=['scale', 'ratio', 'n', 'nug', 'rep']); M['gap'] = M.RMSE / M.RMSE_or
     gap = M.pivot_table(index=['scale', 'ratio', 'n', 'nug'], columns='model', values='gap', aggfunc='median')
     cat = M.assign(cat=M.R2 < catastrophic_r2).pivot_table(index=['scale', 'ratio'], columns='model', values='cat', aggfunc='mean') * 100
     rg = np.random.default_rng(seed); out = []
-    for (sc, ratio), g_ in M.groupby(['scale', 'ratio']):
+    for (sc, ratio), g_ in S.groupby(['scale', 'ratio']):          # oracle rows included
         piv = g_.pivot_table(index=['n', 'nug', 'rep'], columns='model', values='RMSE')
         for m in piv.columns:
             if m == 'Isotropic OK': continue
             d = np.log(piv[m] / piv['Isotropic OK']).values
             bs = [rg.choice(d, len(d)).mean() for _ in range(B)]
             out.append(dict(scale=sc, ratio=ratio, model=m, pct_rmse_vs_iso=100 * (np.exp(d.mean()) - 1), lo=100 * (np.exp(np.percentile(bs, 2.5)) - 1),
-                            hi=100 * (np.exp(np.percentile(bs, 97.5)) - 1), wins=(d < 0).mean()))
+                            hi=100 * (np.exp(np.percentile(bs, 97.5)) - 1), median_pct=100 * (np.exp(np.median(d)) - 1),
+                            wins=(d < 0).mean(), N=len(d)))
     oracle_gain = pd.DataFrame(out)
     return gap, cat, oracle_gain
