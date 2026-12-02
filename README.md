@@ -2,7 +2,7 @@
 
 Code accompanying the manuscript *3D Variogram Surface Kriging (3D-VSK): A
 Comparison of Four Structurally PSD Covariance Formulations on Gold and Lignite
-Data* (in preparation).
+Data* (submitted).
 
 ## What this is
 
@@ -30,6 +30,12 @@ reliability, not accuracy. See the manuscript for the details and limits.
 ```
 .
 ├── 3DSurfaceKriging.ipynb              main pipeline (run this)
+├── vsk/                                core classes (extracted from the notebook), baselines
+├── validation/
+│   ├── run_validation.py               command-line runner (--quick for a short run)
+│   ├── 3D-VSK_validation.ipynb         Colab wrapper around the runner
+│   ├── vsk_validation.py, simulation.py
+│   └── README.md                       output files and the manuscript tables they match
 ├── data/
 │   ├── synthetic_lignite_generator.py  generator of the synthetic stand-in data
 │   ├── synthetic_lignite.csv           pre-generated synthetic data (191 rows)
@@ -45,9 +51,12 @@ PSD (eigenvalue) analysis, the leave-one-out benchmark with AICc kernel
 selection and multi-start fitting, block-model resource estimation with
 cut-off, and the synthetic PSD counterexample.
 
-**Not yet included:** the scripts for the isotropic ordinary-kriging baseline,
-nested cross-validation, the controlled simulation and the Matérn, universal
-kriging and PyKrige checks. They are not part of this release.
+The validation checks that the manuscript reports beyond this notebook (isotropic ordinary-kriging
+baseline, nested cross-validation, controlled simulation, Matérn kernels, universal-kriging drift check,
+PyKrige cross-check, restart robustness, quadrature accuracy, scale invariance, vertical-anisotropy
+sensitivity) are in `validation/`; see `validation/README.md`. The real lignite data cannot be shared,
+so those scripts run on a synthetic stand-in, and results on it do not reproduce the lignite numbers of the
+manuscript. The Kalgoorlie and simulation results do.
 
 ## Quick start
 

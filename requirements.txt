@@ -3,3 +3,4 @@ pandas>=2.0
 scipy>=1.10
 matplotlib>=3.7
 openpyxl>=3.1   # only needed to read a user-supplied lignite_database.xlsx
+pykrige>=1.7   # optional: only for the PyKrige cross-check in validation/
